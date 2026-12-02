@@ -68,6 +68,23 @@
     });
   }
 
+  /* Listas longas no celular: mostra 12 matérias por vez (sem JavaScript, aparecem todas). */
+  var longa = document.querySelector("ul.lista:not(#lista-busca)");
+  if (longa && longa.children.length > 15 && window.matchMedia("(max-width: 759px)").matches) {
+    var itens = Array.prototype.slice.call(longa.children), vistos = 12;
+    var mais = document.createElement("button");
+    mais.type = "button";
+    mais.className = "ver-mais";
+    var mostrar = function () {
+      itens.forEach(function (li, i) { li.hidden = i >= vistos; });
+      mais.hidden = vistos >= itens.length;
+      mais.textContent = "Ver mais notícias (" + Math.max(itens.length - vistos, 0) + ")";
+    };
+    mais.addEventListener("click", function () { vistos += 12; mostrar(); });
+    longa.after(mais);
+    mostrar();
+  }
+
   /* Busca: filtra a lista de busca.html no próprio navegador. */
   var lista = $("lista-busca");
   if (lista) {
