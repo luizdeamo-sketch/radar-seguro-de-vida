@@ -431,8 +431,15 @@ body { background: #fff; }
   .topo-acesso a { padding: 0 11px; gap: 6px; font-size: .8rem; min-height: 40px; }
   .topo-acesso i { display: none; }
 }
-@media (max-width: 399px) {
+@media (max-width: 359px) {
   .topo-acesso a { width: 44px; height: 44px; padding: 0; }
   .topo-acesso span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .topo-acesso svg { width: 24px; height: 24px; }
+}
+@media (min-width: 360px) and (max-width: 399px) {
+  .topo-dentro .marca-logo { height: 30px; }
+  .topo-dentro { column-gap: 8px; }
+  .topo-acesso { gap: 5px; }
+  .topo-acesso a { padding: 0 8px; gap: 5px; font-size: .74rem; }
+  .topo-acesso svg { width: 17px; height: 17px; }
 }
