@@ -418,28 +418,15 @@ body { background: #fff; }
 .convite-zap > span { font-size: .9rem; color: #4A5A5C; }
 @media (max-width: 759px) { .topo .topo-botoes { display: none; } }
 
-/* acesso rápido: WhatsApp e Instagram no alto de toda página */
-.topo-acesso { display: flex; gap: 8px; align-items: center; }
-.topo-acesso a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #fff; font-weight: 800; font-size: .95rem; text-decoration: none; white-space: nowrap; }
-.topo-acesso svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
-.topo-acesso i { font-style: normal; }
-.topo-acesso .ac-zap { background: #0F7A4D; }
-.topo-acesso .ac-instagram { background: linear-gradient(135deg, #7A2BA8, #C0246B 55%, #C9551F); }
-.topo-acesso a:hover { filter: brightness(1.08); }
+/* topo: WhatsApp e Instagram com cores vivas, no mesmo lugar (pedido do Luiz, 02/12) */
+.topo .topo-redes a[aria-label^="Instagram"] { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #FFDC80 0%, #F77737 25%, #E1306C 50%, #C13584 70%, #5B51D8 100%); }
+.topo .topo-redes a[aria-label^="Instagram"] svg { fill: #fff; }
+.topo .topo-botoes a.botao[href*="whatsapp.com"] { background: #25D366; border-color: #25D366; color: #053B1C; font-weight: 800; box-shadow: 0 4px 14px rgba(37, 211, 102, .35); }
+.topo .topo-botoes a.botao[href*="whatsapp.com"]:hover { background: #1FC15B; }
+.topo .topo-redes .so-celular { display: none; }
 @media (max-width: 759px) {
-  .topo-dentro .topo-acesso { grid-area: 1 / 2; gap: 6px; }
-  .topo-acesso a { padding: 0 11px; gap: 6px; font-size: .8rem; min-height: 40px; }
-  .topo-acesso i { display: none; }
-}
-@media (max-width: 359px) {
-  .topo-acesso a { width: 44px; height: 44px; padding: 0; }
-  .topo-acesso span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .topo-acesso svg { width: 24px; height: 24px; }
-}
-@media (min-width: 360px) and (max-width: 399px) {
-  .topo-dentro .marca-logo { height: 30px; }
-  .topo-dentro { column-gap: 8px; }
-  .topo-acesso { gap: 5px; }
-  .topo-acesso a { padding: 0 8px; gap: 5px; font-size: .74rem; }
-  .topo-acesso svg { width: 17px; height: 17px; }
+  .topo .topo-redes { display: flex; gap: 8px; }
+  .topo .topo-redes .so-celular { display: block; }
+  .topo .topo-redes .so-celular a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #25D366; color: #fff; }
+  .topo .topo-redes .so-celular svg { fill: #fff; width: 25px; height: 25px; }
 }
