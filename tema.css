@@ -378,6 +378,10 @@ body { background: #fff; }
 .an-curto .an-botao { min-height: 44px; }
 @media (max-width: 599px) { .an-cheio .an-pontos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .an-cheio .an-pontos span { display: none; } }
 
+/* computador: colunas de IA e redes terminam no conteúdo, e o menu cabe numa linha no notebook */
+@media (min-width: 1100px) { .g-topo > .d-coluna { align-self: start; } }
+@media (min-width: 1270px) and (max-width: 1500px) { .menu ul { flex-wrap: nowrap; column-gap: 14px; } .menu li { white-space: nowrap; font-size: .9rem; } .menu a { font-size: inherit; padding-inline: 0; } .menu li:last-child a { padding-inline: 14px; } }
+
 /* celular: cabeçalho baixo (marca e redes numa linha, busca na outra), IA e Redes logo no começo do menu */
 @media (max-width: 759px) {
   .topo-dentro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding-block: 10px 2px; }
@@ -397,6 +401,12 @@ body { background: #fff; }
   .menu li:has(a[href="categoria-ia-na-pratica.html"]) { order: 1; }
   .menu li:has(a[href="categoria-nas-redes.html"]) { order: 2; }
   .g-foto span { font-size: .7rem; }
+  /* anúncio pequeno e capa curta no celular */
+  .an-cheio { padding-bottom: 16px; }
+  .an-cheio .an-pontos, .an-cheio .an-links, .an-cheio .an-selos strong { display: none; }
+  .g-ler { display: none; }
+  .g-setor .g-item:not(.g-com-imagem) .g-apoio { display: none; }
+  .g-chapeu { font-size: .82rem; }
   .an-links a { min-height: 44px; padding-block: 9px; line-height: 1.3; text-decoration: none; }
   .an-links a + a { border-top: 1px solid rgba(255, 255, 255, .14); }
 }
