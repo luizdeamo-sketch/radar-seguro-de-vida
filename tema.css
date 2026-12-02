@@ -412,3 +412,8 @@ body { background: #fff; }
 }
 .an-parceiro, .legenda { font-size: .76rem; }
 .ver-mais { display: block; width: 100%; min-height: 48px; margin-top: 16px; border: 1px solid #0E3B43; border-radius: 999px; background: #fff; color: #0E3B43; font: inherit; font-weight: 700; cursor: pointer; }
+/* convite do Canal do WhatsApp */
+.convite-zap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-block: 6px; }
+.convite-zap a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #0F7A4D; color: #fff; font-weight: 800; text-decoration: none; }
+.convite-zap > span { font-size: .9rem; color: #4A5A5C; }
+@media (max-width: 759px) { .topo .topo-botoes { display: none; } }
