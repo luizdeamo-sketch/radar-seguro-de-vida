@@ -1,0 +1,57 @@
+name: Publicar materia agendada
+# Aprovado pelo Luiz em 03/12/2026. Copia para o site a versao do dia, montada por landing/agendar.py (sem IA, sem custo).
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 6h17 em Brasilia
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Dia a simular (AAAA-MM-DD)"
+        required: false
+      simular:
+        description: "Apenas simular, sem publicar"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+concurrency: publicar-agendado
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Aplicar o dia
+        env:
+          DIA: ${{ inputs.dia }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          hoje="${DIA:-$(TZ=America/Sao_Paulo date +%F)}"
+          git fetch -q origin agendados
+          alvo=$(git ls-tree --name-only origin/agendados | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | awk -v h="$hoje" '$0 <= h' | sort | tail -1 || true)
+          feito=$(cat .publicado 2>/dev/null || true)
+          if [ -z "$alvo" ] || [[ ! "$alvo" > "$feito" ]]; then
+            echo "Nada novo para $hoje (ultimo aplicado: ${feito:-nenhum})."; exit 0
+          fi
+          base=$(git show origin/agendados:BASE)
+          manuais=$(git log --format=%s "$base"..HEAD | grep -vc '^Radar automatico' || true)
+          if [ "$manuais" -gt 0 ]; then
+            echo "O site foi publicado a mao depois do preparo ($manuais commits). Rode landing/agendar.py de novo."; exit 1
+          fi
+          git archive origin/agendados "$alvo" | tar -x -C "$RUNNER_TEMP"
+          cp -a "$RUNNER_TEMP/$alvo/." .
+          echo "$alvo" > .publicado
+          if [ "$SIMULAR" = "true" ]; then
+            echo "SIMULACAO de $alvo:"; git add -A; git status --short | head -40; exit 0
+          fi
+          git config user.name "Radar Seguro de Vida"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Radar automatico: publica a edicao de $alvo"
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
+          echo "Publicado: $alvo"
