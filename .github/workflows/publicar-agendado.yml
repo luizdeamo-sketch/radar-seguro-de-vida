@@ -2,11 +2,14 @@ name: Publicar materia agendada
 # Aprovado pelo Luiz em 03/12/2026. Copia para o site a versao do dia, montada por landing/agendar.py (sem IA, sem custo).
 on:
   schedule:
-    - cron: "17 9 * * *"   # 6h17 em Brasilia
+    - cron: "7 9 * * *"    # 6h07 em Brasilia, antes do post das 07:30
+    - cron: "37 9 * * *"   # reforco: 6h37
+    - cron: "7 14 * * *"   # 11h07, antes do post das 12:00
+    - cron: "37 14 * * *"  # reforco: 11h37
   workflow_dispatch:
     inputs:
       dia:
-        description: "Dia a simular (AAAA-MM-DD)"
+        description: "Momento a simular (AAAA-MM-DD-HHMM)"
         required: false
       simular:
         description: "Apenas simular, sem publicar"
@@ -30,9 +33,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          hoje="${DIA:-$(TZ=America/Sao_Paulo date +%F)}"
+          hoje="${DIA:-$(TZ=America/Sao_Paulo date +%F-%H%M)}"
           git fetch -q origin agendados
-          alvo=$(git ls-tree --name-only origin/agendados | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | awk -v h="$hoje" '$0 <= h' | sort | tail -1 || true)
+          alvo=$(git ls-tree --name-only origin/agendados | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}$' | awk -v h="$hoje" '$0 <= h' | sort | tail -1 || true)
           feito=$(cat .publicado 2>/dev/null || true)
           if [ -z "$alvo" ] || [[ ! "$alvo" > "$feito" ]]; then
             echo "Nada novo para $hoje (ultimo aplicado: ${feito:-nenhum})."; exit 0
